@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.sqlite
+*.db
+dist/
+.DS_Store
+npm-debug.log*
+
+# Design and Documentation
+wireframe UIs/
+architecture.md
+design.md
+WebProgramming_ProjectRubrics.md
+working.md

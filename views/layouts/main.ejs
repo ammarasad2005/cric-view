@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= typeof metaDesc !== 'undefined' ? metaDesc : 'DramaGhar – Har Drama, Ek Jagah. Pakistan ka number one drama schedule platform.' %>">
+  <meta name="theme-color" content="#e8267a">
+  <title><%= typeof title !== 'undefined' ? title + ' | DramaGhar' : 'DramaGhar – Har Drama, Ek Jagah' %></title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <% if (typeof pageCSS !== 'undefined') { %>
+    <link rel="stylesheet" href="/css/pages/<%= pageCSS %>.css">
+  <% } %>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <!-- Day.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js" defer></script>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- Navbar -->
+<%- include('../partials/navbar') %>
+
+<!-- Mobile Drawer Overlay -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- Mobile Drawer -->
+<nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+  <button class="drawer-close" id="drawerClose" aria-label="Close menu">
+    <i data-lucide="x" style="width:22px;height:22px;"></i>
+  </button>
+  <div class="drawer-nav">
+    <a href="/" class="<%= typeof activePage !== 'undefined' && activePage === 'home' ? 'active' : '' %>">
+      <i data-lucide="home" style="width:18px;height:18px;"></i> Home
+    </a>
+    <a href="/schedule" class="<%= typeof activePage !== 'undefined' && activePage === 'schedule' ? 'active' : '' %>">
+      <i data-lucide="calendar" style="width:18px;height:18px;"></i> Schedule
+    </a>
+    <a href="/browse" class="<%= typeof activePage !== 'undefined' && activePage === 'browse' ? 'active' : '' %>">
+      <i data-lucide="tv" style="width:18px;height:18px;"></i> Browse
+    </a>
+    <% if (user) { %>
+      <a href="/user/my-list" class="<%= typeof activePage !== 'undefined' && activePage === 'mylist' ? 'active' : '' %>">
+        <i data-lucide="heart" style="width:18px;height:18px;"></i> My List
+      </a>
+      <% if (user.role === 'admin') { %>
+        <a href="/admin">
+          <i data-lucide="shield" style="width:18px;height:18px;"></i> Admin
+        </a>
+      <% } %>
+      <form action="/auth/logout" method="POST" style="margin-top:auto;">
+        <button type="submit" class="dropdown-item danger" style="padding:var(--spacing-3) 0;">
+          <i data-lucide="log-out" style="width:18px;height:18px;"></i> Logout
+        </button>
+      </form>
+    <% } else { %>
+      <a href="/auth/login"><i data-lucide="log-in" style="width:18px;height:18px;"></i> Login</a>
+      <a href="/auth/signup" class="btn btn-primary" style="margin-top:var(--spacing-4);">Sign Up Free</a>
+    <% } %>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main id="main-content">
+  <%- body %>
+</main>
+
+<!-- Footer -->
+<%- include('../partials/footer') %>
+
+<!-- Scripts -->
+<script src="/js/utils.js"></script>
+<script src="/js/auth.js"></script>
+<% if (typeof pageJS !== 'undefined') { %>
+  <script src="/js/pages/<%= pageJS %>.js" defer></script>
+<% } %>
+
+<script>
+  // Init Lucide icons
+  lucide.createIcons();
+
+  // Pass session user to client
+  window.APP_USER = <%- JSON.stringify(user || null) %>;
+  window.APP_FLASH = <%- JSON.stringify(typeof flash !== 'undefined' ? flash : null) %>;
+</script>
+
+</body>
+</html>

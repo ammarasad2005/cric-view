@@ -1,0 +1,171 @@
+<!-- Drama Detail Page -->
+<%
+  const channelColor = drama.channel ? drama.channel.accent_color : '#e8267a';
+  const schedDays = drama.schedules ? drama.schedules.map(s => s.day_of_week.charAt(0).toUpperCase()+s.day_of_week.slice(1,3)).join(', ') : '';
+  const schedTime = drama.schedules && drama.schedules[0] ? drama.schedules[0].air_time : '';
+%>
+
+<!-- Hero -->
+<section class="drama-hero" aria-label="Drama Info">
+  <div class="drama-hero__bg" style="background-image:url('<%= drama.poster_url || '/images/placeholder.jpg' %>');" aria-hidden="true"></div>
+  <div class="drama-hero__overlay" aria-hidden="true"></div>
+  <div class="container drama-hero__inner">
+    <!-- Poster -->
+    <div class="drama-hero__poster">
+      <img src="<%= drama.poster_url || '/images/placeholder.jpg' %>" alt="<%= drama.title %>" width="280" height="373">
+    </div>
+    <!-- Info -->
+    <div class="drama-hero__info">
+      <div class="drama-meta-row">
+        <% if (drama.channel) { %>
+        <span class="channel-badge" style="background:<%= channelColor %>;color:<%= channelColor==='#f5a623'?'#000':'#fff' %>;">
+          <%= drama.channel.name %>
+        </span>
+        <% } %>
+        <span class="badge badge-<%= drama.status %>"><%= drama.status %></span>
+      </div>
+      <h1 class="drama-hero__title"><%= drama.title %></h1>
+      <% if (drama.title_urdu) { %>
+      <p class="drama-hero__urdu font-urdu"><%= drama.title_urdu %></p>
+      <% } %>
+      <!-- Genres -->
+      <div class="drama-genre-row">
+        <% if (drama.genres) { drama.genres.forEach(g => { %>
+        <a href="/browse?genre=<%= encodeURIComponent(g.name) %>" class="chip"><%= g.name %></a>
+        <% }); } %>
+      </div>
+      <!-- Rating & Schedule -->
+      <div class="drama-meta-info">
+        <span class="drama-rating">★ <strong><%= drama.rating %></strong><span class="text-muted">/5</span></span>
+        <% if (schedDays) { %>
+        <span class="text-muted"><i data-lucide="calendar" style="width:14px;height:14px;"></i> <%= schedDays %></span>
+        <% } %>
+        <% if (schedTime) { %>
+        <span class="text-muted"><i data-lucide="clock" style="width:14px;height:14px;"></i> <%= schedTime %></span>
+        <% } %>
+      </div>
+      <!-- CTAs -->
+      <div class="drama-hero__actions">
+        <button class="btn btn-primary btn-lg follow-btn-main" id="mainFollowBtn"
+          data-drama-id="<%= drama.id %>"
+          data-drama-title="<%= drama.title %>"
+          data-followed="<%= isFollowed %>">
+          <i data-lucide="heart" style="width:18px;height:18px;"></i>
+          <span id="followBtnText"><%= isFollowed ? 'Following' : 'Follow Drama' %></span>
+        </button>
+        <button class="btn btn-secondary btn-lg" id="notifyBtn" data-drama-id="<%= drama.id %>">
+          <i data-lucide="bell" style="width:18px;height:18px;"></i> Notify Me
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Countdown -->
+<% if (drama.status === 'airing' && drama.schedules && drama.schedules.length) { %>
+<section class="section-sm" aria-label="Next Episode Countdown">
+  <div class="container">
+    <div class="countdown-widget" id="mainCountdown" style="max-width:560px;margin:0 auto;">
+      <p class="countdown-widget__label">Next Episode In</p>
+      <p class="countdown-widget__title"><%= drama.title %></p>
+      <p class="countdown-widget__channel">
+        <% if (drama.channel) { %><%= drama.channel.name %><% } %>
+        <% if (schedDays) { %> · <%= schedDays %> at <%= schedTime %><% } %>
+      </p>
+      <div class="countdown-digits" role="timer" aria-label="Countdown to next episode" aria-live="polite">
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-days">--</div>
+          <div class="countdown-unit-label">Days</div>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-hours">--</div>
+          <div class="countdown-unit-label">Hrs</div>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-mins">--</div>
+          <div class="countdown-unit-label">Min</div>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-unit">
+          <div class="countdown-number" id="cd-secs">--</div>
+          <div class="countdown-unit-label">Sec</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Synopsis & Schedule -->
+<section class="section-sm">
+  <div class="container drama-body-grid">
+    <!-- Left: Synopsis -->
+    <div>
+      <% if (drama.description) { %>
+      <div class="panel" style="margin-bottom:var(--spacing-5);">
+        <div class="panel-header"><h2 class="panel-title">Synopsis</h2></div>
+        <div class="panel-body"><p style="line-height:1.8;color:var(--color-neutral-200)"><%= drama.description %></p></div>
+      </div>
+      <% } %>
+
+      <!-- Related Dramas -->
+      <% if (related && related.length) { %>
+      <h2 class="section-title" style="margin-bottom:var(--spacing-4);">More from <span><%= drama.channel ? drama.channel.name : 'Channel' %></span></h2>
+      <div class="scroll-strip">
+        <% related.forEach(r => { %>
+        <a href="/drama/<%= r.id %>" class="airing-card" id="related-<%= r.id %>">
+          <img src="<%= r.poster_url || '/images/placeholder.jpg' %>" alt="<%= r.title %>" width="100" height="133" loading="lazy">
+          <div class="airing-card__info">
+            <p class="airing-card__title"><%= r.title %></p>
+            <span class="badge badge-<%= r.status %>"><%= r.status %></span>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Right: Air Schedule Card -->
+    <aside>
+      <div class="panel">
+        <div class="panel-header"><h2 class="panel-title"><i data-lucide="calendar" style="width:18px;height:18px;"></i> Air Schedule</h2></div>
+        <div class="panel-body">
+          <% if (drama.schedules && drama.schedules.length) { %>
+          <% drama.schedules.forEach(s => { %>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--spacing-3) 0;border-bottom:1px solid var(--color-surface-3);">
+            <span style="font-weight:600;text-transform:capitalize;color:var(--color-neutral-200);"><%= s.day_of_week %></span>
+            <span style="color:var(--color-primary-400);font-weight:700;"><%= s.air_time %></span>
+          </div>
+          <% }); %>
+          <% } else { %>
+          <p class="text-muted">Schedule abhi available nahi hai.</p>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Notification Settings -->
+      <% if (isFollowed) { %>
+      <div class="panel" style="margin-top:var(--spacing-4);">
+        <div class="panel-header"><h2 class="panel-title">Notification</h2></div>
+        <div class="panel-body">
+          <label class="form-label" for="notifySelect">Notify me before:</label>
+          <select id="notifySelect" class="form-control" data-drama-id="<%= drama.id %>">
+            <option value="15"  <%= notifyMins===15  ? 'selected':'' %>>15 minutes</option>
+            <option value="30"  <%= notifyMins===30  ? 'selected':'' %>>30 minutes</option>
+            <option value="60"  <%= notifyMins===60  ? 'selected':'' %>>1 hour</option>
+          </select>
+        </div>
+      </div>
+      <% } %>
+    </aside>
+  </div>
+</section>
+
+<script>
+  window.DRAMA_ID = <%= drama.id %>;
+  window.DRAMA_SCHEDULES = <%- JSON.stringify(drama.schedules || []) %>;
+  window.IS_FOLLOWED = <%= isFollowed %>;
+  window.NOTIFY_MINS = <%= notifyMins %>;
+</script>

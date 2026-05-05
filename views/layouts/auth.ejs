@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | DramaGhar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages/auth.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+<div class="auth-layout">
+  <!-- Left Brand Panel -->
+  <div class="auth-brand" aria-hidden="true">
+    <div class="auth-brand__overlay"></div>
+    <div class="auth-brand__content">
+      <a href="/" class="navbar-logo" style="margin-bottom:var(--spacing-6);">
+        <div class="navbar-logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+        <span class="navbar-logo-text"><span class="logo-drama">Drama</span><span class="logo-ghar">Ghar</span></span>
+      </a>
+      <h2 class="auth-brand__headline">Har Drama,<br><span class="text-gradient">Ek Jagah.</span></h2>
+      <p class="auth-brand__sub font-urdu">ہر ڈرامہ، ایک جگہ</p>
+      <p class="auth-brand__desc">HUM, ARY, GEO, A-Plus, Express — sab ki schedules aur countdowns. Kabhi koi drama miss mat karo.</p>
+    </div>
+  </div>
+  <!-- Right Form Panel -->
+  <div class="auth-form-panel">
+    <%- body %>
+  </div>
+</div>
+<script>lucide.createIcons();</script>
+<script src="/js/utils.js"></script>
+<script>window.APP_FLASH = <%- JSON.stringify(typeof flash !== 'undefined' ? flash : null) %>;</script>
+</body>
+</html>

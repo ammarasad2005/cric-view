@@ -1,0 +1,67 @@
+<!-- Admin Manage Channels -->
+<div class="admin-page">
+  <div class="admin-page-header">
+    <h1><i data-lucide="radio" style="width:28px;height:28px;color:var(--color-primary-400);"></i> Manage Channels</h1>
+    <button class="btn btn-primary btn-sm" id="openAddChannel"><i data-lucide="plus" style="width:15px;height:15px;"></i> Add Channel</button>
+  </div>
+  <div class="panel">
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Channel</th><th>Accent Color</th><th>Website</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% channels.forEach((ch,i) => { %>
+          <tr>
+            <td class="text-muted"><%= i+1 %></td>
+            <td>
+              <div style="display:flex;align-items:center;gap:var(--spacing-3);">
+                <div style="width:10px;height:10px;border-radius:50%;background:<%= ch.accent_color %>;flex-shrink:0;"></div>
+                <strong style="color:var(--color-neutral-100)"><%= ch.name %></strong>
+              </div>
+            </td>
+            <td><code style="color:var(--color-accent-400);"><%= ch.accent_color %></code></td>
+            <td><a href="<%= ch.website_url %>" target="_blank" class="text-muted" style="font-size:var(--text-xs);" rel="noopener">Visit →</a></td>
+            <td>
+              <div style="display:flex;gap:var(--spacing-2);">
+                <form action="/admin/channels/<%= ch.id %>" method="POST" onsubmit="return confirm('Delete channel?')">
+                  <input type="hidden" name="_method" value="DELETE">
+                  <button class="btn btn-danger btn-sm"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- Add Channel Modal -->
+<div class="modal-overlay" id="addChannelOverlay" style="display:none;">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addChannelTitle" style="max-width:420px;">
+    <div class="modal-header">
+      <h2 id="addChannelTitle" class="panel-title">Add Channel</h2>
+      <button class="input-group-btn" id="closeAddChannel"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+    </div>
+    <form action="/admin/channels" method="POST" class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Channel Name</label>
+        <input type="text" name="name" class="form-control" required placeholder="HUM TV">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Accent Color</label>
+        <div style="display:flex;gap:var(--spacing-3);align-items:center;">
+          <input type="color" name="accent_color" value="#e8267a" style="width:48px;height:36px;border:none;background:none;cursor:pointer;">
+          <span class="text-muted text-sm">Brand color of channel</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Website URL</label>
+        <input type="url" name="website_url" class="form-control" placeholder="https://...">
+      </div>
+      <div style="display:flex;gap:var(--spacing-3);justify-content:flex-end;margin-top:var(--spacing-5);">
+        <button type="button" class="btn btn-ghost" id="cancelAddChannel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Channel</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,131 @@
+<!-- Admin Manage Dramas -->
+<div class="admin-page">
+  <div class="admin-page-header">
+    <h1><i data-lucide="tv" style="width:28px;height:28px;color:var(--color-primary-400);"></i> Manage Dramas</h1>
+    <button class="btn btn-primary btn-sm" id="openAddDrama"><i data-lucide="plus" style="width:15px;height:15px;"></i> Add New Drama</button>
+  </div>
+
+  <!-- Search -->
+  <form action="/admin/dramas" method="GET" style="margin-bottom:var(--spacing-5);">
+    <div class="input-group" style="max-width:380px;">
+      <i data-lucide="search" class="input-icon" style="width:16px;height:16px;"></i>
+      <input type="text" name="q" value="<%= q %>" placeholder="Drama search karo..." class="form-control has-icon" id="adminSearchDrama">
+    </div>
+  </form>
+
+  <div class="panel">
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Drama</th><th>Channel</th><th>Status</th><th>Air Schedule</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% dramas.forEach((d,i) => { %>
+          <tr id="drama-row-<%= d.id %>">
+            <td class="text-muted"><%= i+1 %></td>
+            <td>
+              <strong style="color:var(--color-neutral-100)"><%= d.title %></strong>
+              <% if(d.title_urdu){%><br><span class="font-urdu text-muted" style="font-size:0.72rem;"><%= d.title_urdu %></span><%}%>
+            </td>
+            <td><% if(d.channel){%><span class="channel-badge" style="background:<%=d.channel.accent_color%>;color:<%=d.channel.accent_color==='#f5a623'?'#000':'#fff'%>"><%=d.channel.name%></span><%}%></td>
+            <td><span class="badge badge-<%= d.status %>"><%= d.status %></span></td>
+            <td class="text-muted" style="font-size:var(--text-xs);">
+              <% if(d.schedules && d.schedules.length){ d.schedules.forEach(s=>{ %><div><%=s.day_of_week.slice(0,3)%> <%=s.air_time%></div><% }); } else { %>—<% } %>
+            </td>
+            <td>
+              <div style="display:flex;gap:var(--spacing-2);">
+                <a href="/admin/dramas/<%= d.id %>/edit" class="btn btn-ghost btn-sm" title="Edit"><i data-lucide="edit-2" style="width:14px;height:14px;"></i></a>
+                <form action="/admin/dramas/<%= d.id %>" method="POST" onsubmit="return confirm('Permanently delete karein?')">
+                  <input type="hidden" name="_method" value="DELETE">
+                  <button type="submit" class="btn btn-danger btn-sm" title="Delete"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add Drama Modal -->
+<div class="modal-overlay" id="addDramaOverlay" style="display:none;">
+  <div class="modal" id="addDramaModal" role="dialog" aria-modal="true" aria-labelledby="addDramaTitle">
+    <div class="modal-header">
+      <h2 id="addDramaTitle" class="panel-title">Add New Drama</h2>
+      <button class="input-group-btn" id="closeAddDrama" aria-label="Close"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+    </div>
+    <form action="/admin/dramas" method="POST" class="modal-body">
+      <div class="admin-form-grid">
+        <div class="form-group">
+          <label class="form-label" for="adTitle">Title (English)</label>
+          <input type="text" id="adTitle" name="title" class="form-control" required placeholder="Drama ka naam">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adTitleUrdu">Title (Urdu)</label>
+          <input type="text" id="adTitleUrdu" name="title_urdu" class="form-control font-urdu" dir="rtl" placeholder="اردو میں نام">
+        </div>
+        <div class="form-group" style="grid-column:span 2;">
+          <label class="form-label" for="adDesc">Description</label>
+          <textarea id="adDesc" name="description" class="form-control" rows="3" placeholder="Drama ki kahani..."></textarea>
+        </div>
+        <div class="form-group" style="grid-column:span 2;">
+          <label class="form-label" for="adPoster">Poster URL</label>
+          <input type="url" id="adPoster" name="poster_url" class="form-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adChannel">Channel</label>
+          <select id="adChannel" name="channel_id" class="form-control" required>
+            <option value="">Select Channel</option>
+            <% channels.forEach(ch => { %>
+            <option value="<%= ch.id %>"><%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adStatus">Status</label>
+          <select id="adStatus" name="status" class="form-control" required>
+            <option value="airing">Airing</option>
+            <option value="upcoming">Upcoming</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adRating">Rating (0–5)</label>
+          <input type="number" id="adRating" name="rating" class="form-control" min="0" max="5" step="0.1" value="4.0">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="adStartDate">Start Date</label>
+          <input type="date" id="adStartDate" name="start_date" class="form-control">
+        </div>
+        <div class="form-group" style="grid-column:span 2;">
+          <label class="form-label">Genres</label>
+          <div style="display:flex;flex-wrap:wrap;gap:var(--spacing-2);">
+            <% genres.forEach(g => { %>
+            <label style="display:flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--color-neutral-300);cursor:pointer;">
+              <input type="checkbox" name="genres" value="<%= g.id %>" style="accent-color:var(--color-primary-500);">
+              <%= g.name %>
+            </label>
+            <% }); %>
+          </div>
+        </div>
+        <!-- Schedules -->
+        <div class="form-group" style="grid-column:span 2;">
+          <label class="form-label">Air Schedule</label>
+          <div id="scheduleRows">
+            <div class="schedule-input-row" style="display:flex;gap:var(--spacing-3);margin-bottom:var(--spacing-2);">
+              <select name="schedules[0][day]" class="form-control" style="flex:1;">
+                <% ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].forEach(d=>{ %><option value="<%= d %>"><%= d.charAt(0).toUpperCase()+d.slice(1) %></option><% }); %>
+              </select>
+              <input type="time" name="schedules[0][time]" class="form-control" style="flex:1;" value="20:00">
+            </div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="addScheduleRow" style="margin-top:var(--spacing-2);">+ Add Day</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:var(--spacing-3);justify-content:flex-end;margin-top:var(--spacing-5);">
+        <button type="button" class="btn btn-ghost" id="cancelAddDrama">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Drama</button>
+      </div>
+    </form>
+  </div>
+</div>
