@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary palette */
+    --color-pitch-dark:    #1A3C2E;
+    --color-pitch:         #2D6A4F;
+    --color-pitch-light:   #D1E8DC;
+
+    /* Accent */
+    --color-gold:          #D4AF37;
+    --color-gold-bright:   #F0C040;
+    --color-gold-muted:    #F5E6A3;
+
+    /* Surfaces */
+    --color-bg:            #F5F7F5;
+    --color-surface:       #FFFFFF;
+    --color-surface-alt:   #F0F4F1;
+
+    /* Text */
+    --color-text-primary:  #111B15;
+    --color-text-secondary:#4A5C50;
+    --color-text-muted:    #7A8C80;
+    --color-text-inverse:  #FFFFFF;
+
+    /* Semantic */
+    --color-live:          #16A34A;
+    --color-live-bg:       #DCFCE7;
+    --color-alert:         #DC2626;
+    --color-alert-bg:      #FEE2E2;
+    --color-upcoming:      #2563EB;
+    --color-completed:     #6B7280;
+
+    /* Format badges */
+    --color-test:          #1E3A8A;
+    --color-test-bg:       #DBEAFE;
+    --color-odi:           #14532D;
+    --color-odi-bg:        #DCFCE7;
+    --color-t20i:          #581C87;
+    --color-t20i-bg:       #F3E8FF;
+
+    /* ICC Rankings */
+    --color-rank-gold:     #D4AF37;
+    --color-rank-silver:   #9CA3AF;
+    --color-rank-bronze:   #B45309;
+
+    /* Border */
+    --color-border:        #D1D9D4;
+    --color-border-strong: #9CAD9F;
+
+    /* Admin sidebar */
+    --color-admin-bg:      #0F1F17;
+    --color-admin-surface: #1A3C2E;
+    --color-admin-text:    #A8C5B0;
+
+    /* Spacing scale (8px base) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* Border radii */
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   12px;
+    --radius-xl:   16px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-card: 0 1px 3px rgba(17, 27, 21, 0.08), 0 1px 2px rgba(17, 27, 21, 0.06);
+    --shadow-card-hover: 0 4px 12px rgba(17, 27, 21, 0.12), 0 2px 4px rgba(17, 27, 21, 0.08);
+    --shadow-modal: 0 20px 60px rgba(17, 27, 21, 0.20);
+    
+    /* Typography scale */
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'Roboto Mono', monospace;
+
+    --text-xs:   11px / 1.4;
+    --text-sm:   13px / 1.5;
+    --text-base: 15px / 1.6;
+    --text-lg:   17px / 1.5;
+    --text-xl:   20px / 1.4;
+    --text-2xl:  28px / 1.2;
+    --text-3xl:  36px / 1.1;
+    --text-4xl:  48px / 1.0;
+    --text-5xl:  64px / 1.0;
+    --text-score: 32px / 1.0;
+    --text-countdown: 40px / 1.0;
+  }
+
+  body {
+    @apply bg-[var(--color-bg)] text-[var(--color-text-primary)] font-body;
+  }
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--color-live);
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface-alt) 25%, var(--color-border) 50%, var(--color-surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}

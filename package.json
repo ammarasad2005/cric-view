@@ -4,9 +4,10 @@
   "description": "DramaGhar – Pakistan ka number one drama schedule platform",
   "main": "index.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
-    "seed": "node seeders/seed.js"
+    "start": "npm run start --prefix server",
+    "dev": "npx concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "npm run seed --prefix server",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client"
   },
   "keywords": [],
   "author": "DramaGhar Team",
@@ -25,6 +26,7 @@
     "sqlite3": "^6.0.1"
   },
   "devDependencies": {
+    "concurrently": "^9.2.1",
     "nodemon": "^3.1.14",
     "sequelize-cli": "^6.6.5"
   }
